@@ -1,0 +1,24 @@
+{
+  "name": "alzoz-orders-api",
+  "version": "1.0.0",
+  "description": "Orders API for ALZOZ store (laser engraving + printing)",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node seed.js",
+    "smoke": "node smoke-test.js",
+    "test:e2e": "node ../alzoz-test/e2e.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0",
+    "better-sqlite3": "^13.2.0"
+  }
+}

@@ -1,0 +1,19 @@
+# Render blueprint: one free web service for the orders API.
+# The database lives outside Render (Neon free Postgres), because Render's
+# free plan has no persistent disk and its free Postgres expires after 30 days.
+services:
+  - type: web
+    name: alzoz-orders-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://alzoz-store.github.io
